@@ -582,6 +582,17 @@ impl<'a> Session<'a> {
         }
     }
 
+    /// Discard any changes for the session.
+    pub fn discard_changes(&self) -> Result<()> {
+        let rc = unsafe { ffi::sr_discard_changes(self.sess) };
+        let rc = rc as ffi::sr_error_t::Type;
+        if rc != ffi::sr_error_t::SR_ERR_OK {
+            Err(Error { errcode: rc })
+        } else {
+            Ok(())
+        }
+    }
+
     /// The timeout is rounded to the nearest millisecond.
     pub fn copy_config(
         &self,
